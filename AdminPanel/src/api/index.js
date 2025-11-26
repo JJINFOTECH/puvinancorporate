@@ -1,0 +1,29 @@
+import axios from "axios";
+
+const BASE_URL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
+
+const API = axios.create({
+  baseURL: BASE_URL,
+  headers: {
+    "Content-Type": "application/json",
+  },
+  withCredentials: true,
+});
+
+API.interceptors.request.use(
+  (config) => {
+    console.log("Making request to:", config.baseURL + config.url);
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error("API Error:", error.response?.data || error.message);
+    return Promise.reject(error);
+  }
+);
+
+export default API;
